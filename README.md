@@ -28,6 +28,7 @@ Get both tools from GitHub. The packages with those names on PyPI belong to othe
 
 ## What changed upstream
 
+- **APyTypes.** How do you tell which rounding and overflow rules a fixed-point cast will use? [My patch](https://github.com/apytypes/apytypes/pull/1117) added `get_fixed_quantization_mode()` and `get_fixed_overflow_mode()`. Both follow nested cast contexts. The patch is merged into `main`.
 - **LitData.** I [posted a restart test](https://github.com/Lightning-AI/litData/pull/1058#issuecomment-8217731183) with one batch left. Four came back. The [patch author](https://github.com/Lightning-AI/litData/pull/1058) reproduced it, revised the patch and got just the last batch on Windows. That test covers one restart.
 - **GBrain.** I filed two bug reports. Other contributors wrote the merged fixes for [a lock that expired while its owner was still working](https://github.com/garrytan/gbrain/pull/2128) and [a health check that stayed green while searches lost their reranking step](https://github.com/garrytan/gbrain/pull/3139).
 
