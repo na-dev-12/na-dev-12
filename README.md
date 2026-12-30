@@ -2,7 +2,7 @@
 
 The missing task also scored 65%. Even a tolerance of zero would let that one through.
 
-I’m Nabil. I lead engineering at [Bitewing](https://bitewing.ai). These are my personal projects. On [my site](https://nabilazim.com/) I write about grading language models and [when to get a hot dog at Citi Field](https://nabilazim.com/mets.html).
+I’m Nabil, co-founder and CTO at [Bitewing](https://bitewing.ai). These are my personal projects. On [my site](https://nabilazim.com/) I write about grading language models and [when to get a hot dog at Citi Field](https://nabilazim.com/mets.html).
 
 ## Try it
 
@@ -11,7 +11,7 @@ I’m Nabil. I lead engineering at [Bitewing](https://bitewing.ai). These are my
 <details>
 <summary>Run both checks</summary>
 
-From the root of [evalcheck v0.4.0](https://github.com/na-dev-12/evalcheck/tree/a54b03b8d08affbe173b584891210d3707636877) with Python 3.10 or newer, run these separately on macOS or Linux.
+From the root of [evalcheck v0.5.0](https://github.com/na-dev-12/evalcheck/tree/1171f509ad8f304ee3a4cfcc0a9b1ec6bbe61873) with Python 3.10 or newer, run these separately on macOS or Linux.
 
 ```sh
 PYTHONPATH=src python3 -B -m evalcheck.cli omissions examples/fixtures/lm_eval_clean --group demo_suite
@@ -22,7 +22,7 @@ The first exits with 0. The second exits with 1 and names the missing task, `mrl
 
 </details>
 
-**[quantcheck](https://github.com/na-dev-12/quantcheck/releases/tag/v0.4.0)** catches a different problem. Write the numbers 0 through 7 eight times. Keep the bias at zero and change the scale from 1 to 2. All 64 codes stay the same. How many weights change? 56. [Here’s the test.](https://github.com/na-dev-12/quantcheck/blob/f951137d4460ec0e44c0b504ff9cc383e737d4a4/tests/test_fingerprint.py#L134-L177)
+**[quantcheck](https://github.com/na-dev-12/quantcheck/releases/tag/v0.5.0)** catches a different problem. Write the numbers 0 through 7 eight times. Keep the bias at zero and change the scale from 1 to 2. All 64 codes stay the same. How many weights change? 56. [Here’s the test.](https://github.com/na-dev-12/quantcheck/blob/ff3f80b8a288b42d8cfac6abe1cfd77bafdae3ee/tests/test_fingerprint.py#L134-L174)
 
 Get both tools from GitHub. The packages with those names on PyPI belong to other projects.
 
@@ -36,6 +36,4 @@ Get both tools from GitHub. The packages with those names on PyPI belong to othe
 
 ## A grader I wouldn’t trust
 
-On [64 answers to the same math question](https://nabilazim.com/rollouts#four), the grader gave credit for 11. Putting the answer key first raised that to 15. It also gave credit for `$1+1=106$`.
-
-I use Codex and Gemini to write code, run tests, challenge the results and draft these notes.
+On [64 answers to the same math question](https://nabilazim.com/rollouts#four), the grader gave credit for 11. Putting the answer key first raised that to 15, and also gave credit for `$1+1=106$`.
