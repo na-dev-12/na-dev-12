@@ -1,15 +1,25 @@
 # Nabil Azim
 
-Co-founder and CTO at [Bitewing](https://bitewing.ai/) in New York, where we build dental reimbursement intelligence. I studied neuroscience at Columbia, play violin, and still root for the Mets.
+I’m co-founder and CTO at [Bitewing](https://bitewing.ai/) in New York, where we build software to help dental groups check insurance payments against their contracts and fee schedules, with every number tied back to its source. I studied neuroscience at Columbia, play violin, cook Mughlai food, read history, and still root for the Mets.
 
-Outside of work, I build open-source checks for LLM evaluations, quantized weights, chat templates, JSON/MCP schemas, LoRA adapters, KV caches, and diffusion workflows ([quantcheck](https://github.com/na-dev-12/quantcheck), [evalcheck](https://github.com/na-dev-12/evalcheck), [templatecheck](https://github.com/na-dev-12/templatecheck), [schemalint](https://github.com/na-dev-12/schemalint), [loracheck](https://github.com/na-dev-12/loracheck), [prefixcheck](https://github.com/na-dev-12/prefixcheck), [diffuselint](https://github.com/na-dev-12/diffuselint)), plus a [browser weight inspector](https://huggingface.co/spaces/na-dev-12/quantcheck-inspector) and interactive notes at [nabilazim.com](https://nabilazim.com/).
+Outside of work, I build open-source checks for silent bugs in ML systems and publish interactive labs at [nabilazim.com](https://nabilazim.com/). One early reality check: I flipped two bits in a local Qwen model. `ggml` caught the NaN, while my own checker [skipped 884,736 scales](https://github.com/na-dev-12/quantcheck/pull/1).
 
-I flipped two bits in a copy of a Qwen model. `ggml` caught the NaN, while my own checker [skipped 884,736 scales](https://github.com/na-dev-12/quantcheck/pull/1). That led to auditing [5.19 billion Hub weight scales](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-registry) across 33 repositories (later expanded to 28.68 billion scales across 35 frontier models in `quantcheck v0.7.0`, with a column called `scanner_blind_spot`) and catching an `+80.5%` Apple Silicon KV-cache memory spike that drops `52.2%` with one flag ([192-run benchmark](https://huggingface.co/datasets/na-dev-12/mlx-kv-quant-recall-bench), [write-up](https://nabilazim.com/frontier-weights.html)).
+### Selected audits
 
-On an AIME problem, [57 of 64 model answers boxed `106`](https://nabilazim.com/rollouts.html#four), yet an archived build of LightEval passed 11. Flipping argument order raised that to 15, and `$1+1=106$` passed too. The same habit (never turning a missing field into a silent zero) is written up in [Unknown is never zero](https://nabilazim.com/unknown-is-never-zero.html).
+- **Quantized weights:** Audited [5.19 billion scales](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-registry) across 33 Hugging Face repos (logging float-scanner misses under `scanner_blind_spot`), then expanded to 28.68 billion scales across 35 public repos in [`quantcheck v0.7.0`](https://github.com/na-dev-12/quantcheck/releases/tag/v0.7.0), plus a [browser weight inspector](https://huggingface.co/spaces/na-dev-12/quantcheck-inspector).
+- **Apple silicon memory & `float32`:** Traced why 8-bit MLX KV-cache quantization at 32K context spiked peak RAM by 80.5% (7.75 GB to 13.99 GB) until setting `prefill_step_size=256` cut it 52.2% to 6.68 GB ([192-run benchmark](https://huggingface.co/datasets/na-dev-12/mlx-kv-quant-recall-bench), [write-up](https://nabilazim.com/frontier-weights.html)), plus [38 of 86 Metal `float32` diffusion steps](https://nabilazim.com/m5-max-numerics.html) escaping bounds.
+- **Evaluation harnesses:** On an AIME problem where [57 of 64 model answers boxed `106`](https://nabilazim.com/rollouts.html#four), an archived LightEval build passed 11 (15 after flipping argument order) and passed `$1+1=106$` too. Why missing fields can never default to zero: [Unknown is never zero](https://nabilazim.com/unknown-is-never-zero.html).
+- **Upstream:** Contributed fixed-point quantization and overflow mode getters merged into [APyTypes (#1117)](https://github.com/apytypes/apytypes/pull/1117).
 
-For fun, I check raw logs outside ML too: [234 of the 235 pitches](https://nabilazim.com/lastout.html) the Mets saw down to their last out at Citi Field in 2026 came in losses (the Yankees gave us the other one), [324 games of Mets leverage](https://nabilazim.com/mets-leverage.html), [5,760 simulated coffee walks](https://nabilazim.com/slosh.html) showing why a wider 93 mm mug spills less than an 86 mm mug, [violin acoustics](https://nabilazim.com/violin-physics.html), and [cast-iron cooking physics](https://nabilazim.com/pan-physics.html).
+### Open-source tools
 
-Merged fixed-point cast getters into [APyTypes](https://github.com/apytypes/apytypes/pull/1117).
+- **Weights & adapters:** [quantcheck](https://github.com/na-dev-12/quantcheck) · [loracheck](https://github.com/na-dev-12/loracheck)
+- **Evals, schemas, serving & diffusion:** [evalcheck](https://github.com/na-dev-12/evalcheck) · [templatecheck](https://github.com/na-dev-12/templatecheck) · [schemalint](https://github.com/na-dev-12/schemalint) · [prefixcheck](https://github.com/na-dev-12/prefixcheck) · [diffuselint](https://github.com/na-dev-12/diffuselint)
+- **Playgrounds:** [diamond-lab](https://github.com/na-dev-12/diamond-lab) (MLB Markov & Statcast) · [slosh-lab](https://github.com/na-dev-12/slosh-lab) (3D coffee-slosh simulator)
+
+### Outside ML
+
+- **Mets play-by-play:** [234 of the 235 pitches](https://nabilazim.com/lastout.html) the Mets saw down to their last out at Citi Field in 2026 came in losses (the Yankees gave us the other one), plus [324 Mets games](https://nabilazim.com/mets-leverage.html) showing the bullpen wasn’t what broke 2026.
+- **Coffee, violin & kitchen:** [5,760 simulated coffee walks](https://nabilazim.com/slosh.html) showing why a wider 93 mm mug spills less than an 86 mm mug, a [328 mm violin fingerboard lab](https://nabilazim.com/violin-physics.html), and [cast-iron pan physics](https://nabilazim.com/pan-physics.html) tying French onion soup and *bhunaai* to the same 212°F boiling clamp.
 
 [nabilazim.com](https://nabilazim.com/) · [@justnabil](https://x.com/justnabil) · [Hugging Face](https://huggingface.co/na-dev-12)
