@@ -1,6 +1,6 @@
 # Nabil Azim
 
-I’m co-founder and CTO at [Bitewing](https://bitewing.ai/) in New York, where we build software to help dental groups check insurance payments against their contracts and fee schedules, with every number tied back to its source. I studied neuroscience at Columbia, play violin, cook Mughlai food, read history, and still root for the Mets.
+I’m co-founder and CTO at [Bitewing](https://bitewing.ai/) in New York, where I also studied neuroscience and statistics at Columbia. Our software helps dental groups check insurance payments against their contracts and fee schedules, with every number tied back to its source. I dig into Partition and post-1947 South Asian history, play violin, and cook desi food, which is how a fingerboard and a cast-iron pan ended up in my code.
 
 Outside of work, I build open-source checks for silent bugs in ML systems and publish interactive labs at [nabilazim.com](https://nabilazim.com/). One early reality check: I flipped two bits in a local Qwen model. `ggml` caught the NaN, while my own checker [skipped 884,736 scales](https://github.com/na-dev-12/quantcheck/pull/1).
 
