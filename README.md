@@ -28,6 +28,6 @@ The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-
 
 I'm a lifelong Mets fan. [diamond-lab](https://github.com/na-dev-12/diamond-lab) lets you replay pitches. [Here's the one I'd start with](https://nabilazim.com/lastout.html).
 
-I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read South Asian history. I also ran [coffee-slosh simulations](https://nabilazim.com/slosh.html) ([slosh-lab](https://github.com/na-dev-12/slosh-lab)) to see which matters more: the mug's width, or four more millimeters at the rim.
+I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read South Asian history.
 
 [nabilazim.com](https://nabilazim.com/) · [Hugging Face](https://huggingface.co/na-dev-12) · [@justnabil](https://x.com/justnabil) · [LinkedIn](https://www.linkedin.com/in/nabilazim/)
