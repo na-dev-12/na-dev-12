@@ -8,7 +8,7 @@ I flipped two bits in a copy of a Qwen model file. One value became `NaN`. `ggml
 
 In that quantized format (`IQ1_M`), each scale is packed into four pieces. My code recognized all 90 tensors but skipped the 884,736 scales inside them. [After the fix](https://github.com/na-dev-12/quantcheck/pull/1), the original passed and the copy failed.
 
-The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-registry) covered 5.19 billion scales across 33 repos. I expanded that to 28.68 billion across 35 repos in [v0.7.0](https://github.com/na-dev-12/quantcheck/releases/tag/v0.7.0). [Explore the results](https://huggingface.co/spaces/na-dev-12/quantcheck-inspector).
+The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-registry) covered 5.19 billion scales across 33 repos. I expanded that to 28.68 billion across 35 repos in [v0.7.0](https://github.com/na-dev-12/quantcheck/releases/tag/v0.7.0). [The results are browsable here](https://huggingface.co/spaces/na-dev-12/quantcheck-inspector).
 
 ## Other things I've checked
 
@@ -22,11 +22,12 @@ The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-
 - Grading and input formats · [evalcheck](https://github.com/na-dev-12/evalcheck) · [templatecheck](https://github.com/na-dev-12/templatecheck) · [schemalint](https://github.com/na-dev-12/schemalint)
 - Serving and diffusion · [prefixcheck](https://github.com/na-dev-12/prefixcheck) · [diffuselint](https://github.com/na-dev-12/diffuselint)
 - Added getters for fixed-point quantization and overflow modes in [APyTypes](https://github.com/apytypes/apytypes/pull/1117).
+- Fixed a reported crash in [oMLX](https://github.com/jundot/omlx/pull/7382).
 
 ## Outside ML
 
 I'm a lifelong Mets fan. [diamond-lab](https://github.com/na-dev-12/diamond-lab) lets you replay pitches. [Here's the one I'd start with](https://nabilazim.com/lastout.html).
 
-I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read South Asian history. I also ran [5,760 coffee-slosh simulations](https://nabilazim.com/slosh.html) (120 walks across 48 mug widths, plus a 100-seed paired check on 86 mm vs. 93 mm; [slosh-lab](https://github.com/na-dev-12/slosh-lab)): would you change the mug's width or leave another four millimeters at the rim (10 → 14 mm)?
+I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read South Asian history. I also ran [coffee-slosh simulations](https://nabilazim.com/slosh.html) ([slosh-lab](https://github.com/na-dev-12/slosh-lab)) to see which matters more: the mug's width, or four more millimeters at the rim.
 
 [nabilazim.com](https://nabilazim.com/) · [Hugging Face](https://huggingface.co/na-dev-12) · [@justnabil](https://x.com/justnabil) · [LinkedIn](https://www.linkedin.com/in/nabilazim/)
