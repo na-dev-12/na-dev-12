@@ -12,8 +12,8 @@ The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-
 
 ## Other things I've checked
 
-- [Memory on my Mac](https://nabilazim.com/frontier-weights.html). Does 8-bit MLX KV-cache compression actually shrink 32K peak memory, or does prefill chunking decide? Try the scope or inspect [all 192 runs](https://huggingface.co/datasets/na-dev-12/mlx-kv-quant-recall-bench).
-- [Grading](https://nabilazim.com/rollouts.html#four). On one AIME-25 problem (64 responses), replaying an archived LightEval grader credited 11 of 57 boxed `106` answers—or 15 when swapping the two inputs. In a separate synthetic grader control, the same scorer accepted `1+1=106` in either order, while dollar-delimited `$1+1=106$` depended on argument order.
+- [Memory on my Mac](https://nabilazim.com/frontier-weights.html). Compressing a model's memory to 8-bit was supposed to save RAM on my Mac. On long prompts it used more memory until I changed how the prompt was split into chunks. Open the interactive check or inspect [all 192 runs](https://huggingface.co/datasets/na-dev-12/mlx-kv-quant-recall-bench).
+- [Grading](https://nabilazim.com/rollouts.html#four). I swapped two inputs to a math grader. Four more answers got credit. Nobody changed their math. Of 64 replies, 57 boxed 106; swapping the grader's inputs moved credited answers from 11 to 15.
 - [Tokenization](https://huggingface.co/spaces/na-dev-12/south-asian-tokenizer-lab). Across 488 Belebele passages, Malayalam took 8.98 times as many tokens as English on Llama 3.3 70B versus 1.83 times on Gemma 4 26B ([lab](https://nabilazim.com/mother-tongue-tax.html) · [data](https://huggingface.co/datasets/na-dev-12/south-asian-tokenizer-audit)).
 
 ## Code
@@ -27,6 +27,6 @@ The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-
 
 I'm a lifelong Mets fan. [diamond-lab](https://github.com/na-dev-12/diamond-lab) lets you replay pitches. [Here's the one I'd start with](https://nabilazim.com/lastout.html).
 
-I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read South Asian history. I also [simulated 5,760 walks with coffee](https://nabilazim.com/slosh.html) and ran a [100-seed replication on two mug widths](https://nabilazim.com/slosh.html#method) (86 mm vs. 93 mm): raising rim headroom (10 → 14 mm) beat changing between those two widths in all 100 seeds ([slosh-lab](https://github.com/na-dev-12/slosh-lab)).
+I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read South Asian history. I also ran [5,760 coffee-slosh simulations](https://nabilazim.com/slosh.html) (120 walks across 48 mug widths, plus a 100-seed paired check on 86 mm vs. 93 mm; [slosh-lab](https://github.com/na-dev-12/slosh-lab)): would you change the mug's width or leave another four millimeters at the rim (10 → 14 mm)?
 
 [nabilazim.com](https://nabilazim.com/) · [Hugging Face](https://huggingface.co/na-dev-12) · [@justnabil](https://x.com/justnabil) · [LinkedIn](https://www.linkedin.com/in/nabilazim/)
