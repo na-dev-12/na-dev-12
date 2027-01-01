@@ -1,25 +1,32 @@
 # Nabil Azim
 
-I’m co-founder and CTO at [Bitewing](https://bitewing.ai/) in New York, where I also studied neuroscience and statistics at Columbia. Our software helps dental groups check insurance payments against their contracts and fee schedules, with every number tied back to its source. I dig into Partition and post-1947 South Asian history, play violin, and cook desi food, which is how a fingerboard and a cast-iron pan ended up in my code.
+I'm co-founder and CTO at [Bitewing](https://bitewing.ai/) in New York.
 
-Outside of work, I build open-source checks for silent bugs in ML systems and publish interactive labs at [nabilazim.com](https://nabilazim.com/). One early reality check: I flipped two bits in a local Qwen model. `ggml` caught the NaN, while my own checker [skipped 884,736 scales](https://github.com/na-dev-12/quantcheck/pull/1).
+## A bug in my own checker
 
-### Selected audits
+I flipped two bits in a copy of a Qwen model file. One value became `NaN`. `ggml` caught it. [quantcheck](https://github.com/na-dev-12/quantcheck) printed `PASS`.
 
-- **Quantized weights:** Audited [5.19 billion scales](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-registry) across 33 Hugging Face repos (logging float-scanner misses under `scanner_blind_spot`), then expanded to 28.68 billion scales across 35 public repos in [`quantcheck v0.7.0`](https://github.com/na-dev-12/quantcheck/releases/tag/v0.7.0), plus a [browser weight inspector](https://huggingface.co/spaces/na-dev-12/quantcheck-inspector).
-- **Apple silicon memory & `float32`:** Traced why 8-bit MLX KV-cache quantization at 32K context spiked peak RAM by 80.5% (7.75 GB to 13.99 GB) until setting `prefill_step_size=256` cut it 52.2% to 6.68 GB ([192-run benchmark](https://huggingface.co/datasets/na-dev-12/mlx-kv-quant-recall-bench), [write-up](https://nabilazim.com/frontier-weights.html)), plus [38 of 86 Metal `float32` diffusion steps](https://nabilazim.com/m5-max-numerics.html) escaping bounds.
-- **Language, evals & mirages:** Measured why South Asian scripts pay up to 4.40× more tokens than English across five frontier models ([Same word, four times the rent](https://nabilazim.com/mother-tongue-tax.html))—expanding up to 8.98× across 12 languages and 9 tokenizers in the companion [Hugging Face dataset](https://huggingface.co/datasets/na-dev-12/south-asian-tokenizer-audit) and [interactive Space](https://huggingface.co/spaces/na-dev-12/south-asian-tokenizer-lab)—built a 60-second blind test of [six AI mirages](https://nabilazim.com/six-mirages.html), caught an archived LightEval build passing 11 of [57 right answers](https://nabilazim.com/rollouts.html#four) (`15` after flipping argument order, plus `1 + 1 = 106`), and wrote up why missing fields can never default to zero ([Unknown is never zero](https://nabilazim.com/unknown-is-never-zero.html)).
-- **Upstream:** Contributed fixed-point quantization and overflow mode getters merged into [APyTypes (#1117)](https://github.com/apytypes/apytypes/pull/1117).
+In that file, each `IQ1_M` scale was split into four pieces. My code recognized all 90 `IQ1_M` tensors but skipped the 884,736 scales in them. [After the fix](https://github.com/na-dev-12/quantcheck/pull/1), the original passed and the copy failed.
 
-### Open-source tools
+The [first audit](https://huggingface.co/datasets/na-dev-12/hub-quant-integrity-registry) covered 5.19 billion scales across 33 repos. I expanded that to 28.68 billion across 35 repos in [v0.7.0](https://github.com/na-dev-12/quantcheck/releases/tag/v0.7.0). [Explore the results](https://huggingface.co/spaces/na-dev-12/quantcheck-inspector).
 
-- **Weights & adapters:** [quantcheck](https://github.com/na-dev-12/quantcheck) · [loracheck](https://github.com/na-dev-12/loracheck)
-- **Evals, schemas, serving & diffusion:** [evalcheck](https://github.com/na-dev-12/evalcheck) · [templatecheck](https://github.com/na-dev-12/templatecheck) · [schemalint](https://github.com/na-dev-12/schemalint) · [prefixcheck](https://github.com/na-dev-12/prefixcheck) · [diffuselint](https://github.com/na-dev-12/diffuselint)
-- **Playgrounds:** [diamond-lab](https://github.com/na-dev-12/diamond-lab) (MLB Markov & Statcast) · [slosh-lab](https://github.com/na-dev-12/slosh-lab) (3D coffee-slosh simulator)
+## Other things I've checked
 
-### Outside ML
+- [Memory on my Mac](https://nabilazim.com/frontier-weights.html). On the same prompt, switching from a 16-bit KV cache to 8 bits raised peak MLX memory from 7.75 GB to 13.99 GB. With 256-token chunks it fell to 6.68 GB. [All 192 runs](https://huggingface.co/datasets/na-dev-12/mlx-kv-quant-recall-bench).
+- [Grading](https://nabilazim.com/rollouts.html#four). An archived version of LightEval gave credit for 11 of 57 correct answers. With the answer key first, it gave credit for 15. It also accepted `1 + 1 = 106`.
+- [Tokenization](https://huggingface.co/spaces/na-dev-12/south-asian-tokenizer-lab). Across 488 Belebele passages, Malayalam took 8.98 times as many tokens as English on Llama 3.3 70B and 1.83 times as many on Gemma 4 26B. [Data](https://huggingface.co/datasets/na-dev-12/south-asian-tokenizer-audit).
 
-- **Mets play-by-play:** [234 of the 235 pitches](https://nabilazim.com/lastout.html) the Mets saw down to their last out at Citi Field in 2026 came in losses (the Yankees gave us the other one), plus [324 Mets games](https://nabilazim.com/mets-leverage.html) showing the bullpen wasn’t what broke 2026.
-- **Coffee, violin & kitchen:** [5,760 simulated coffee walks](https://nabilazim.com/slosh.html) showing why a wider 93 mm mug spills less than an 86 mm mug, a [328 mm violin fingerboard lab](https://nabilazim.com/violin-physics.html), [desi kitchen physics](https://nabilazim.com/mughlai-kitchen.html) (sealed biryani steam, six-hour nihari & 1,100°F seekh charcoal), and [cast-iron pan physics](https://nabilazim.com/pan-physics.html) tying French onion soup and *bhunaai* to the same 212°F boiling clamp.
+## Code
 
-[nabilazim.com](https://nabilazim.com/) · [@justnabil](https://x.com/justnabil) · [Hugging Face](https://huggingface.co/na-dev-12)
+- Weights and adapters · [quantcheck](https://github.com/na-dev-12/quantcheck) · [loracheck](https://github.com/na-dev-12/loracheck)
+- Grading and input formats · [evalcheck](https://github.com/na-dev-12/evalcheck) · [templatecheck](https://github.com/na-dev-12/templatecheck) · [schemalint](https://github.com/na-dev-12/schemalint)
+- Serving and diffusion · [prefixcheck](https://github.com/na-dev-12/prefixcheck) · [diffuselint](https://github.com/na-dev-12/diffuselint)
+- Added getters for fixed-point quantization and overflow modes in [APyTypes](https://github.com/apytypes/apytypes/pull/1117).
+
+## Outside ML
+
+I'm a lifelong Mets fan. [diamond-lab](https://github.com/na-dev-12/diamond-lab) lets you replay pitches. [Here's the one I'd start with](https://nabilazim.com/lastout.html).
+
+I play [violin](https://nabilazim.com/violin-physics.html), cook [desi food](https://nabilazim.com/mughlai-kitchen.html), and read about Partition and post-1947 South Asian history. I also [simulated 5,760 walks with coffee](https://nabilazim.com/slosh.html) ([code](https://github.com/na-dev-12/slosh-lab)).
+
+[nabilazim.com](https://nabilazim.com/) · [Hugging Face](https://huggingface.co/na-dev-12) · [@justnabil](https://x.com/justnabil) · [LinkedIn](https://www.linkedin.com/in/nabilazim/)
